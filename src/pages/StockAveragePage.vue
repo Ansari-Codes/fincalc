@@ -160,7 +160,7 @@ async function handleCopy() {
           {{ currentTool.fullDescription }}
         </p>
         <p class="text-sm sm:text-base text-[#64748B] max-w-2xl leading-relaxed mt-2">
-          Your average stock price — also called the stock average price — is the quantity-weighted cost of one share across all your purchases: total cash spent (including fees) divided by total shares owned.
+          Your average stock price — also called the stock average price or average share price — is the quantity-weighted cost of one share across all your purchases: total cash spent (including fees) divided by total shares owned.
         </p>
       </div>
 

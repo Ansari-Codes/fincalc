@@ -272,7 +272,7 @@ export const articles: ArticleItem[] = [
         paragraphs: [
           'Because open-ended revolving credit cards do not typically charge upfront origination fees to establish a standard balance, a credit card’s stated APR is generally equal to its annualized interest rate. However, credit card companies do not assess interest on an annual lump-sum basis.',
           'According to the Consumer Financial Protection Bureau (CFPB), card issuers divide the annual APR by either 365 or 360 days depending on the cardholder agreement to establish a <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-daily-periodic-rate-on-a-credit-card-en-46/" target="_blank" rel="noopener noreferrer" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Daily Periodic Rate (DPR)</a>. As detailed in the <a href="https://www.consumerfinance.gov/data-research/credit-card-data/know-you-owe-credit-cards/credit-card-contract-definitions/" target="_blank" rel="noopener noreferrer" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">CFPB Credit Card Contract Definitions</a>, issuers assess interest using either the Average Daily Balance (ADB) method or Daily Balance method across the billing cycle (typically 28 to 31 days). Compounding rules also differ: some issuers compound interest daily by adding each day’s finance charge to the balance, while others calculate daily interest without daily compounding, adding accumulated interest at monthly statement close.',
-          'While actual billing cycles depend on exact day counts and mid-cycle transaction timing, dividing APR by 12 provides an educational monthly approximation for financial planning. You can model your balance and repayment schedule using our interactive <a href="/credit-card-apr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Credit Card APR Calculator</a>.'
+          'While actual billing cycles depend on exact day counts and mid-cycle transaction timing, dividing APR by 12 provides an educational monthly approximation for financial planning. You can model your balance and repayment schedule using our interactive <a href="/credit-card-apr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Credit Card APR Calculator</a>. For the step-by-step method, see our guide on <a href="/learn/how-to-calculate-apr-on-a-credit-card/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">how to calculate APR on a credit card</a>.'
         ],
         formulaBox: 'Daily Periodic Rate (DPR) = Stated APR ÷ 365 (or 360 depending on cardholder agreement)\nAverage Daily Balance Method: Finance Charge = ADB × DPR × Days in Billing Cycle\nDaily Balance Method: Finance Charge = ∑ (Daily Balance_t × DPR) [with or without daily compounding]\nMonthly Educational Approximation: Finance Charge ≈ Current Balance × (APR ÷ 12)'
       },
@@ -783,7 +783,7 @@ export const articles: ArticleItem[] = [
         heading: 'The hybrid strategy: Balancing psychology with mathematics',
         paragraphs: [
           'Many financial planners recommend a pragmatic hybrid approach: if you have one or two small nuisance debts (such as a $300 store credit card or a $500 medical bill), pay them off first using the Snowball method to claim immediate psychological wins and simplify your monthly budgeting.',
-          'Once those minor debts are cleared, immediately switch to the Debt Avalanche to tackle high-rate credit card balances (20%+) with ruthless mathematical efficiency. You can evaluate high-APR finance charges with our <a href="/credit-card-apr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Credit Card APR Calculator</a>.'
+          'Once those minor debts are cleared, immediately switch to the Debt Avalanche to tackle high-rate credit card balances (20%+) with ruthless mathematical efficiency. You can evaluate high-APR finance charges with our <a href="/credit-card-apr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Credit Card APR Calculator</a>, and see how those charges are built up step by step in our guide on <a href="/learn/how-to-calculate-apr-on-a-credit-card/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">how to calculate APR on a credit card</a>.'
         ]
       },
       {
@@ -984,7 +984,7 @@ export const articles: ArticleItem[] = [
     title: 'How to Calculate APR on a Credit Card: Daily Rate & Monthly Interest',
     seoTitle: 'How to Calculate APR on a Credit Card',
     metaDescription: 'Learn how to calculate APR on a credit card: convert APR to a daily rate, work out monthly interest from your average daily balance, and model your payoff.',
-    readTime: '7 min read',
+    readTime: '8 min read',
     lastReviewed: 'November 2026',
     category: 'Credit & Debt',
     summary: 'Credit card interest is charged a little at a time, every day — not once a year. Here is how to turn your card’s APR into a daily rate, work out exactly what one month of interest costs, and see how long a balance takes to pay off.',
@@ -1012,6 +1012,14 @@ export const articles: ArticleItem[] = [
           'The two methods differ slightly because a calendar month is not exactly one-twelfth of a year: the daily-rate method on a 30-day cycle gives $2.63 × 30 = $78.90, while the APR ÷ 12 shortcut (which treats a month as 365 ÷ 12 ≈ 30.42 days) gives $80.00. The calculator on this site uses the APR ÷ 12 monthly approximation, and your statement will show the exact daily-balance figure.'
         ],
         formulaBox: 'Monthly Interest = Average Daily Balance × (APR ÷ 365) × Days in Billing Cycle\nSteady-balance shortcut: Monthly Interest = Balance × (APR ÷ 12)\nAt $4,000 and 24% APR: $4,000 × (24% ÷ 12) = $80.00 for one month'
+      },
+      {
+        heading: 'How to calculate the daily interest rate from APR',
+        paragraphs: [
+          'Two conversions cover almost every APR calculation. The daily interest rate is the APR divided by 365, and the monthly interest rate is the APR divided by 12. On a card charging 24% APR, that is a daily rate of 24% ÷ 365 = 0.0658% per day and a monthly rate of 24% ÷ 12 = 2% per month.',
+          'The conversions also run backwards. If you know the monthly rate, the nominal APR is the monthly rate multiplied by 12: a card charging 2% per month carries a 24% nominal APR. If interest compounds monthly, the effective annual rate is higher, because each month’s interest itself earns interest: (1 + 2%)^12 − 1 = 26.82%. That gap is why a balance left untouched for a year grows by more than the APR alone suggests.'
+        ],
+        formulaBox: 'Daily interest rate = APR ÷ 365\nMonthly interest rate = APR ÷ 12\nNominal APR = monthly interest rate × 12\nEffective annual rate = (1 + monthly rate)^12 − 1\nAt 24% APR: daily 0.0658%, monthly 2%; 2% monthly = 24% nominal APR, 26.82% effective'
       },
       {
         heading: 'Worked example: Paying off $4,000 at 24% APR',
@@ -1070,6 +1078,10 @@ export const articles: ArticleItem[] = [
       {
         question: 'Is the APR on my credit card the same as the interest rate?',
         answer: 'For card purchases, yes — with no upfront fees to fold in, the APR is the interest rate. The two diverge on instalment loans such as mortgages, where the APR is higher because it includes origination fees and points. See our <a href="/learn/apr-vs-interest-rate/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APR vs. Interest Rate guide</a> for the full comparison.'
+      },
+      {
+        question: 'What is the purchase rate on a credit card, and how is it different from APR?',
+        answer: 'The purchase rate — usually called the purchase APR — is the interest rate your card charges on new purchases. A card can carry several APRs at once: one for purchases, a different one for balance transfers, another for cash advances, and a penalty APR if you pay late. The APR is the broader cost measure: for purchases it is the purchase interest rate plus any mandatory fees folded in, so on a card with an annual fee the APR sits above the purchase rate, while on a no-fee card the two are the same number for purchases.'
       },
       {
         question: 'How can I avoid paying credit card APR interest?',

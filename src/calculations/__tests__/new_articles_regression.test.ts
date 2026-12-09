@@ -44,6 +44,12 @@ describe('Article A — How to Calculate APR on a Credit Card', () => {
     expect(r2(result.totalInterestPaid)).toBe(1159.49)
     expect(r2(result.totalAmountPaid)).toBe(5159.49)
   })
+
+  it('daily-rate section: 24% APR = 2% monthly; 2% monthly = 24% nominal APR, 26.82% effective', () => {
+    expect(24 / 12).toBe(2)
+    expect(2 * 12).toBe(24)
+    expect(((Math.pow(1.02, 12) - 1) * 100).toFixed(2)).toBe('26.82')
+  })
 })
 
 describe('Article B — How to Calculate a Loan Payment', () => {
@@ -124,11 +130,11 @@ describe('Article C — How to Calculate Average Stock Price After Selling', () 
 describe('New article entries are well-formed in src/data/articles.ts', () => {
   const bySlug = (slug: string) => articles.find((a) => a.slug === slug)
 
-  it('all three new articles exist with the right paths, tools and 6 FAQs', () => {
+  it('all three new articles exist with the right paths, tools and FAQs (APR now 7 after the purchase-rate FAQ)', () => {
     const specs = [
-      { slug: 'how-to-calculate-apr-on-a-credit-card', path: '/learn/how-to-calculate-apr-on-a-credit-card/', tool: 'credit-card-apr-calculator' },
-      { slug: 'how-to-calculate-a-loan-payment', path: '/learn/how-to-calculate-a-loan-payment/', tool: 'loan-payment-calculator' },
-      { slug: 'how-to-calculate-average-stock-price-after-selling', path: '/learn/how-to-calculate-average-stock-price-after-selling/', tool: 'stock-average-calculator' }
+      { slug: 'how-to-calculate-apr-on-a-credit-card', path: '/learn/how-to-calculate-apr-on-a-credit-card/', tool: 'credit-card-apr-calculator', faqs: 7 },
+      { slug: 'how-to-calculate-a-loan-payment', path: '/learn/how-to-calculate-a-loan-payment/', tool: 'loan-payment-calculator', faqs: 6 },
+      { slug: 'how-to-calculate-average-stock-price-after-selling', path: '/learn/how-to-calculate-average-stock-price-after-selling/', tool: 'stock-average-calculator', faqs: 6 }
     ]
     for (const spec of specs) {
       const article = bySlug(spec.slug)
@@ -136,7 +142,7 @@ describe('New article entries are well-formed in src/data/articles.ts', () => {
       expect(article!.id).toBe(spec.slug)
       expect(article!.path).toBe(spec.path)
       expect(article!.relatedToolSlug).toBe(spec.tool)
-      expect(article!.faqs).toHaveLength(6)
+      expect(article!.faqs).toHaveLength(spec.faqs)
       expect(article!.lastReviewed).toBe('November 2026')
       expect(article!.sections.length).toBeGreaterThanOrEqual(4)
       expect(article!.metaDescription.length).toBeLessThanOrEqual(155)
@@ -149,6 +155,16 @@ describe('New article entries are well-formed in src/data/articles.ts', () => {
     expect(questions).toContain('How do I calculate APR on a credit card balance?')
     expect(questions).toContain('How do I find my APR?')
     expect(questions).toContain('How do I convert APR to a daily rate?')
+    expect(questions).toContain('What is the purchase rate on a credit card, and how is it different from APR?')
+  })
+
+  it('article A has the daily-interest-rate section and both new internal links point to it', () => {
+    const headings = bySlug('how-to-calculate-apr-on-a-credit-card')!.sections.map((s) => s.heading)
+    expect(headings).toContain('How to calculate the daily interest rate from APR')
+    for (const slug of ['apr-vs-interest-rate', 'debt-snowball-vs-debt-avalanche']) {
+      const text = JSON.stringify(bySlug(slug))
+      expect(text).toContain('/learn/how-to-calculate-apr-on-a-credit-card/')
+    }
   })
 
   it('article B FAQ set covers the target queries', () => {

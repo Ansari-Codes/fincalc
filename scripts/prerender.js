@@ -1246,7 +1246,7 @@ function renderStockShell(tool) {
             </div>
             <h1 class="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-2">Stock Average Calculator</h1>
             <p class="text-sm sm:text-base text-[#64748B] max-w-2xl leading-relaxed">${tool.fullDescription}</p>
-            <p class="text-sm sm:text-base text-[#64748B] max-w-2xl leading-relaxed mt-2">Your average stock price — also called the stock average price — is the quantity-weighted cost of one share across all your purchases: total cash spent (including fees) divided by total shares owned.</p>
+            <p class="text-sm sm:text-base text-[#64748B] max-w-2xl leading-relaxed mt-2">Your average stock price — also called the stock average price or average share price — is the quantity-weighted cost of one share across all your purchases: total cash spent (including fees) divided by total shares owned.</p>
           </div>
           <div class="flex items-center gap-2.5 self-start md:self-end">
             <span class="text-xs font-semibold bg-white border border-[#CBD5E1] rounded-xl px-3 py-2 text-[#334155] shadow-2xs">USD ($)</span>

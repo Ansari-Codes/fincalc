@@ -170,7 +170,7 @@ export const tools: ToolItem[] = [
     name: 'Credit Card APR Calculator',
     title: 'Credit Card APR Calculator: How to Calculate Interest & Payments',
     shortDescription: 'Estimate monthly credit card interest, calculate payoff payments, and see how extra payments save money.',
-    fullDescription: 'Calculate monthly credit card interest, payoff time and total interest from your APR and balance. Free calculator with amortization schedule and minimum-payment comparison.',
+    fullDescription: 'Calculate monthly credit card interest, payoff time and total interest from your APR and balance. Free calculator with a full amortization schedule.',
     category: 'credit-debt',
     categoryName: 'Credit & Debt',
     icon: 'CreditCard',
