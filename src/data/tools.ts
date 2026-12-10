@@ -65,8 +65,8 @@ export const tools: ToolItem[] = [
         answer: 'Yes. The weighted average cost formula applies universally to any asset accumulated in lots, including fractional shares of stock, index ETFs, and cryptocurrencies.'
       }
     ],
-    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator'],
-    relatedArticleSlugs: ['how-to-calculate-average-stock-cost', 'how-to-calculate-roi']
+    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator'],
+    relatedArticleSlugs: ['how-to-calculate-average-stock-cost', 'how-to-calculate-roi', 'how-to-calculate-capital-gains-tax-on-a-stock-sale']
   },
   {
     id: 'roi-calculator',
@@ -113,7 +113,7 @@ export const tools: ToolItem[] = [
         answer: 'All cash distributions, dividends, or rental income received during the holding period must be added to your ending proceeds. This captures your true total return rather than just price appreciation.'
       }
     ],
-    relatedToolSlugs: ['stock-average-calculator', 'commission-calculator', 'break-even-calculator'],
+    relatedToolSlugs: ['stock-average-calculator', 'commission-calculator', 'break-even-calculator', 'capital-gains-tax-calculator'],
     relatedArticleSlugs: ['how-to-calculate-roi', 'how-to-calculate-average-stock-cost']
   },
   {
@@ -160,7 +160,7 @@ export const tools: ToolItem[] = [
         answer: 'Yes. While rare for individual direct sales representatives, regressive tiers are common in wholesale distribution and agency contracts where higher order volumes trigger bulk customer discounts with narrower margins.'
       }
     ],
-    relatedToolSlugs: ['break-even-calculator', 'roi-calculator'],
+    relatedToolSlugs: ['break-even-calculator', 'roi-calculator', 'capital-gains-tax-calculator'],
     relatedArticleSlugs: ['flat-vs-tiered-commission', 'how-to-calculate-roi']
   },
   {
@@ -529,5 +529,54 @@ export const tools: ToolItem[] = [
     ],
     relatedToolSlugs: ['commission-calculator', 'roi-calculator'],
     relatedArticleSlugs: ['how-to-calculate-break-even-point', 'how-to-calculate-roi']
+  },
+  {
+    id: 'capital-gains-tax-calculator',
+    slug: 'capital-gains-tax-calculator',
+    path: '/capital-gains-tax-calculator/',
+    name: 'Capital Gains Tax Calculator',
+    title: 'Capital Gains Tax Calculator 2026 – Short-Term & Long-Term',
+    shortDescription: 'Estimate federal capital gains tax on a stock sale.',
+    fullDescription: 'Estimate 2025, 2026 and 2027 capital gains tax: short-term vs long-term 0%, 15% and 20% rates by filing status, plus losses, NIIT and state tax.',
+    category: 'investing',
+    categoryName: 'Investing',
+    icon: 'Landmark',
+    formula: 'Cost Basis = (Purchase Price × Shares) + Buy Fees\nProceeds = (Sale Price × Shares) − Sell Fees\nCapital Gain = Proceeds − Cost Basis − Capital Losses\nLong-Term Tax = 0% / 15% / 20% bands stacked on other taxable income\nShort-Term Tax = ordinary income tax on the gain',
+    assumptions: [
+      'Long-term rates (0%, 15%, 20%) use the IRS taxable-income thresholds for 2025 (Rev. Proc. 2024-40), 2026 (Rev. Proc. 2025-32) and 2027 (Rev. Proc. 2026-35); your other taxable income fills the lower bands first, so part of a gain can be taxed at 0% and part at 15%.',
+      'Short-term gains (held one year or less) are taxed as ordinary income using the same years\' federal brackets; the calculator always shows both so you can see what holding for more than one year saves.',
+      'The optional 3.8% Net Investment Income Tax (IRC §1411) approximates MAGI as other taxable income plus the net gain, which can differ from your actual MAGI.',
+      'State tax is a single flat rate you enter; states tax capital gains differently and some have no income tax. Collectibles (28%), qualified small business stock (§1202), unrecaptured §1250 gain (25%) and wash-sale adjustments are excluded.',
+      'This is an educational estimate, not tax advice. Confirm your figures with your brokerage tax statement (Form 1099-B) and a qualified tax professional.',
+      'Calculations run locally in your browser without transmitting entered prices, share counts, or income figures to our servers.'
+    ],
+    faqs: [
+      {
+        question: 'How much tax do I pay on a $10,000 capital gain?',
+        answer: 'It depends on how long you held the asset and your other income. For a single filer in 2026 with $60,000 of other taxable income, a $10,000 long-term gain is taxed entirely at 15% — $1,500 — because the income already exceeds the $49,450 zero-rate ceiling. The same gain held one year or less is taxed as ordinary income at 22% in that example — $2,200. Enter your own figures above for your exact bands.'
+      },
+      {
+        question: 'How does the 0% capital gains bracket work?',
+        answer: 'Long-term gains that fall below the IRS zero-rate ceiling for your filing status are taxed at 0%. For 2026 the ceiling is $49,450 of taxable income for single filers ($98,900 married filing jointly). Your other income fills the band first: with $40,000 of other taxable income, a single filer still has $9,450 of 0% headroom, so an $8,000 long-term gain would be taxed at $0. Only the part of the gain above the ceiling moves into the 15% band.'
+      },
+      {
+        question: 'What is the difference between short-term and long-term capital gains?',
+        answer: 'A gain on an asset held more than one year is long-term and taxed at the preferential 0%, 15% or 20% federal rates. A gain on an asset held one year or less is short-term and taxed as ordinary income at your marginal bracket (10% to 37%). In the calculator defaults — an $8,000 gain for a single filer with $60,000 of other income in 2026 — long-term tax is $1,200 versus $1,760 short-term, a $560 saving for holding past the one-year mark.'
+      },
+      {
+        question: 'Is crypto taxed the same as stocks for capital gains?',
+        answer: 'Yes. The IRS treats cryptocurrency as property, so selling, trading or spending it realizes a capital gain or loss under the same short-term and long-term rules as stocks. The same 0%, 15% and 20% long-term bands apply; enter your purchase price, sale price and fees above. Real estate follows the same federal rate bands too, although a main home can qualify for the $250,000 single / $500,000 joint exclusion (IRS Topic No. 701), which this calculator does not apply.'
+      },
+      {
+        question: 'Can capital losses offset my gains?',
+        answer: 'Yes. Capital losses offset capital gains dollar for dollar, which is why the calculator has a capital losses input. If losses exceed gains, up to $3,000 of the remaining net loss ($1,500 if married filing separately) can offset ordinary income each year, and the excess carries forward to future years.'
+      },
+      {
+        question: 'When do I have to pay capital gains tax?',
+        answer: 'Capital gains tax is generally settled when you file your return for the year of the sale, but a large gain can require estimated tax payments during the year to avoid an underpayment penalty. Estimated payments are normally due quarterly (around April 15, June 15, September 15 and January 15). This calculator estimates the amount; check IRS estimated-tax guidance or a tax professional for what applies to you.'
+      }
+    ],
+    relatedToolSlugs: ['stock-average-calculator', 'roi-calculator', 'commission-calculator'],
+    relatedArticleSlugs: ['how-to-calculate-capital-gains-tax-on-a-stock-sale', 'how-to-calculate-average-stock-cost']
   }
 ]

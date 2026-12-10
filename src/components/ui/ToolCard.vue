@@ -13,6 +13,7 @@ import {
   Calculator,
   TrendingDown,
   PieChart,
+  Landmark,
   ArrowRight,
   Sliders,
   Sparkles
@@ -34,6 +35,7 @@ const iconComponent = computed(() => {
     case 'Calculator': return Calculator
     case 'TrendingDown': return TrendingDown
     case 'PieChart': return PieChart
+    case 'Landmark': return Landmark
     default: return LineChart
   }
 })

@@ -210,7 +210,7 @@ export const articles: ArticleItem[] = [
         heading: 'Hidden costs: Inflation, taxes, and opportunity cost',
         paragraphs: [
           'When evaluating your real economic return, simple nominal ROI can be deceptive. A +15% nominal gain during an economic period with 8% cumulative inflation represents a real purchasing-power expansion of only about 6.5% — exactly 6.48% by the Fisher equation, (1.15 ÷ 1.08) − 1.',
-          'Furthermore, capital gains taxes reduce net take-home dollars upon asset liquidation. In corporate finance, businesses also compare ROI against their hurdle rate or the cost of capital to verify that a project produces a return superior to passive alternative investments.'
+          'Furthermore, capital gains taxes reduce net take-home dollars upon asset liquidation — estimate that tax with our <a href="/capital-gains-tax-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">capital gains tax calculator</a> before treating a pre-tax ROI as money in hand. In corporate finance, businesses also compare ROI against their hurdle rate or the cost of capital to verify that a project produces a return superior to passive alternative investments.'
         ]
       },
       {
@@ -1235,7 +1235,7 @@ export const articles: ArticleItem[] = [
         heading: 'Sale fees and taxes: what actually changes',
         paragraphs: [
           'Broker fees on the sale reduce your net proceeds — and therefore your gain — but they do not change the average price of the shares you still own. A $5.00 sale fee on the example above would cut the gain from $416.67 to $411.67; the remaining average stays $46.67.',
-          'Tax is a separate question from average cost. In the US, the default tax method for individual stocks is FIFO (first-in, first-out), not average cost — the shares treated as sold are your earliest lot, which can give a different realised gain from the $416.67 average-basis figure. Average-cost pooling is generally permitted only for mutual funds and dividend reinvestment plans. Your brokerage tax statement (Form 1099-B) shows the lots actually used, and the rules are explained in our <a href="/learn/how-to-calculate-average-stock-cost/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">average stock cost guide</a>.'
+          'Tax is a separate question from average cost. In the US, the default tax method for individual stocks is FIFO (first-in, first-out), not average cost — the shares treated as sold are your earliest lot, which can give a different realised gain from the $416.67 average-basis figure. Average-cost pooling is generally permitted only for mutual funds and dividend reinvestment plans. Your brokerage tax statement (Form 1099-B) shows the lots actually used, and the rules are explained in our <a href="/learn/how-to-calculate-average-stock-cost/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">average stock cost guide</a>. To estimate the tax on the gain itself, use our <a href="/capital-gains-tax-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">capital gains tax calculator</a>.'
         ]
       }
     ],
@@ -1266,5 +1266,106 @@ export const articles: ArticleItem[] = [
       }
     ],
     relatedToolSlug: 'stock-average-calculator'
+  },
+  {
+    id: 'how-to-calculate-capital-gains-tax-on-a-stock-sale',
+    slug: 'how-to-calculate-capital-gains-tax-on-a-stock-sale',
+    path: '/learn/how-to-calculate-capital-gains-tax-on-a-stock-sale/',
+    title: 'How to Calculate Capital Gains Tax on a Stock Sale',
+    seoTitle: 'How to Calculate Capital Gains Tax',
+    metaDescription: 'Learn how to calculate capital gains tax on a stock sale: cost basis with fees, short-term vs long-term rates, the 0% bracket and loss offsets.',
+    readTime: '7 min read',
+    lastReviewed: 'December 2026',
+    category: 'Investing',
+    summary: 'Selling shares at a profit triggers capital gains tax, but the bill depends on your cost basis including fees, how long you held the shares, and how the gain stacks on your other income.',
+    sections: [
+      {
+        heading: 'The calculation in one line',
+        paragraphs: [
+          'Capital gains tax starts from a simple subtraction. Your <strong class="text-[#0F172A]">cost basis</strong> is what you paid for the shares, including buy fees. Your <strong class="text-[#0F172A]">proceeds</strong> are what you received, minus sell fees. The difference is your capital gain (or loss), and the tax rate applied to it depends on your holding period and your other taxable income.',
+          'Run the whole calculation — 2025, 2026 and 2027 IRS thresholds, filing status, loss offsets and the 3.8% Net Investment Income Tax — with our free <a href="/capital-gains-tax-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">capital gains tax calculator</a>. The steps below show what it is doing, so you can check any figure by hand.'
+        ],
+        formulaBox: 'Cost Basis = (Purchase Price × Shares) + Buy Fees\nProceeds = (Sale Price × Shares) − Sell Fees\nCapital Gain = Proceeds − Cost Basis'
+      },
+      {
+        heading: 'Step 1: Work out your cost basis, fees included',
+        paragraphs: [
+          'Fees shrink your taxable gain on both sides of the trade: commissions you paid when buying are added to your cost basis, and commissions when selling are subtracted from your proceeds. Ignoring them overstates the gain and overstates the tax.',
+          'If you bought at several prices, your basis is the total cash spent across all lots. Our <a href="/stock-average-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Stock Average Calculator</a> works out the weighted average cost, and the <a href="/learn/how-to-calculate-average-stock-cost/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">average stock cost guide</a> explains how tax lots (FIFO by default in the US) can make the official basis differ.'
+        ],
+        exampleBox: {
+          title: 'Worked Example: 100 Shares With Fees on Both Sides',
+          details: [
+            'Buy 100 shares at $50.00 = $5,000.00, plus a $10.00 buy fee: cost basis $5,010.00.',
+            'Sell 100 shares at $80.00 = $8,000.00, minus a $10.00 sell fee: proceeds $7,990.00.',
+            'Capital gain = $7,990.00 − $5,010.00 = $2,980.00.',
+            'Single filer, 2026, $60,000 other taxable income, held more than one year: the whole gain sits in the 15% band, so federal tax = $2,980.00 × 15% = $447.00.',
+            'Without the fees the gain would have been $3,000.00 and the tax $450.00 — the $20.00 of fees saved $3.00 of tax.'
+          ]
+        }
+      },
+      {
+        heading: 'Step 2: Short-term or long-term?',
+        paragraphs: [
+          'The holding period decides which rate system applies. Hold the shares for <strong class="text-[#0F172A]">more than one year</strong> and the gain is long-term, taxed at the preferential federal rates of 0%, 15% or 20%. Hold for <strong class="text-[#0F172A]">one year or less</strong> and the gain is short-term, taxed as ordinary income at your marginal bracket — anywhere from 10% to 37%. The full rules are in <a href="https://www.irs.gov/taxtopics/tc409" target="_blank" rel="noopener noreferrer" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">IRS Topic No. 409</a>.',
+          'The difference is often hundreds of dollars. Take 200 shares bought at $50 and sold at $90 — an $8,000 gain — for a single filer with $60,000 of other income in 2026. Long-term tax at 15%: <strong class="text-[#0F172A]">$1,200</strong>. Short-term, stacked into the 22% bracket: <strong class="text-[#0F172A]">$1,760</strong>. Waiting past one year saves <strong class="text-[#0F172A]">$560</strong> on the same sale; the calculator always shows both figures.'
+        ]
+      },
+      {
+        heading: 'Step 3: Stack the gain on your other income',
+        paragraphs: [
+          'Long-term gains are not taxed at one flat rate. Your other taxable income fills the bands first, and the gain stacks on top: the part below the 0% ceiling for your filing status is taxed at 0%, the part up to the 15% ceiling at 15%, and anything above that at 20%. For 2026 the ceilings are:'
+        ],
+        tableHtml: '<table class="w-full text-sm text-left border border-gray-200"><thead><tr class="bg-gray-50"><th class="px-4 py-2.5 font-bold">Filing status (2026)</th><th class="px-4 py-2.5 font-bold">0% up to</th><th class="px-4 py-2.5 font-bold">15% up to</th><th class="px-4 py-2.5 font-bold">20% above</th></tr></thead><tbody><tr class="border-t border-gray-200"><td class="px-4 py-2.5 font-semibold">Single</td><td class="px-4 py-2.5">$49,450</td><td class="px-4 py-2.5">$545,500</td><td class="px-4 py-2.5">$545,500</td></tr><tr class="border-t border-gray-200"><td class="px-4 py-2.5 font-semibold">Married filing jointly</td><td class="px-4 py-2.5">$98,900</td><td class="px-4 py-2.5">$613,700</td><td class="px-4 py-2.5">$613,700</td></tr><tr class="border-t border-gray-200"><td class="px-4 py-2.5 font-semibold">Head of household</td><td class="px-4 py-2.5">$66,200</td><td class="px-4 py-2.5">$579,600</td><td class="px-4 py-2.5">$579,600</td></tr><tr class="border-t border-gray-200"><td class="px-4 py-2.5 font-semibold">Married filing separately</td><td class="px-4 py-2.5">$49,450</td><td class="px-4 py-2.5">$306,850</td><td class="px-4 py-2.5">$306,850</td></tr></tbody></table>'
+      },
+      {
+        heading: 'The 0% band in practice',
+        paragraphs: [
+          'Because the bands stack, a gain can be split across two rates. A single filer in 2026 with $40,000 of other taxable income has $9,450 of headroom under the $49,450 ceiling, so an $8,000 long-term gain is taxed entirely at 0% — <strong class="text-[#0F172A]">$0</strong> of federal tax. With $45,000 of other income and a $10,000 gain, only $4,450 fits under the ceiling; the remaining $5,550 is taxed at 15%, for a total of <strong class="text-[#0F172A]">$832.50</strong> — an effective rate of 8.33%, not 15%.',
+          'This is why some investors deliberately realize gains in low-income years — between jobs or in early retirement — sometimes called 0% gain harvesting: the gain is realized at a 0% federal rate and the cost basis resets higher. Treat it as a planning idea to discuss with a tax professional, not a rule.'
+        ]
+      },
+      {
+        heading: 'Offsetting gains with capital losses',
+        paragraphs: [
+          'Capital losses offset gains dollar for dollar: an $8,000 gain with $3,000 of losses is taxed on $5,000 — $750 at 15% instead of $1,200. If losses exceed gains, up to <strong class="text-[#0F172A]">$3,000</strong> of the remaining net loss (<strong class="text-[#0F172A]">$1,500</strong> married filing separately) can offset ordinary income each year; the excess carries forward.',
+          'One trap: the wash-sale rule. Repurchasing substantially identical shares within 30 days disallows the loss for now and adds it to the new shares\' basis. The calculator does not model wash sales.'
+        ]
+      },
+      {
+        heading: 'Crypto, real estate, NIIT and state tax',
+        paragraphs: [
+          'The same federal bands apply beyond stocks. Cryptocurrency is property for tax purposes, so crypto sales are capital gains or losses under the same short-term and long-term rules. Real estate gains use the same rate bands, although a main home can exclude up to $250,000 of gain for single filers and $500,000 for joint filers under <a href="https://www.irs.gov/taxtopics/tc701" target="_blank" rel="noopener noreferrer" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">IRS Topic No. 701</a> — an exclusion the calculator does not apply.',
+          'Two extra layers can apply. Higher-income taxpayers may owe the 3.8% Net Investment Income Tax (IRC §1411) above MAGI thresholds of $200,000 (single), $250,000 (joint) or $125,000 (separate), and most states tax capital gains by their own rules — the calculator can include both. Confirm final figures against your Form 1099-B and a qualified tax professional; this guide is educational, not tax advice.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'How do I calculate capital gains tax on a stock sale?',
+        answer: 'Subtract cost basis (purchase price × shares, plus buy fees) from proceeds (sale price × shares, minus sell fees). Held more than one year, apply the long-term 0%, 15% or 20% bands stacked on your other income; one year or less, the gain is ordinary income. Example: buy 100 at $50 plus a $10 fee, sell at $80 minus a $10 fee — gain $2,980, tax at 15% is $447.00.'
+      },
+      {
+        question: 'Do broker fees reduce capital gains tax?',
+        answer: 'Yes. Buy fees are added to your cost basis and sell fees are subtracted from your proceeds, so both reduce the taxable gain. In the worked example, $20.00 of combined fees cut the gain from $3,000.00 to $2,980.00 and the tax at 15% from $450.00 to $447.00.'
+      },
+      {
+        question: 'How long do I need to hold shares for long-term capital gains rates?',
+        answer: 'More than one year. A holding period of exactly one year or less is short-term and taxed as ordinary income. On an $8,000 gain for a single filer with $60,000 of other income in 2026, long-term tax is $1,200 at 15% versus $1,760 short-term at 22% — a $560 difference for crossing the one-year mark.'
+      },
+      {
+        question: 'Can I really pay 0% tax on a capital gain?',
+        answer: 'Yes, if your taxable income including the gain stays under the 0% ceiling — $49,450 for single filers in 2026 ($98,900 joint). With $40,000 of other income, an $8,000 long-term gain is taxed at 0%. Only the part above the ceiling moves into the 15% band.'
+      },
+      {
+        question: 'What happens if I sell shares at a loss?',
+        answer: 'The loss offsets capital gains dollar for dollar. If losses exceed gains, up to $3,000 of the remaining net loss ($1,500 married filing separately) can offset ordinary income each year, with the excess carried forward. Beware the wash-sale rule: repurchasing substantially identical shares within 30 days disallows the loss for now.'
+      },
+      {
+        question: 'Does the same calculation apply to crypto?',
+        answer: 'Yes. The IRS treats cryptocurrency as property, so selling or trading it realizes a capital gain or loss under the same short-term and long-term rules and the same 0%, 15% and 20% long-term bands as stocks. Enter your purchase price, sale price and fees in the calculator.'
+      }
+    ],
+    relatedToolSlug: 'capital-gains-tax-calculator'
   }
 ]

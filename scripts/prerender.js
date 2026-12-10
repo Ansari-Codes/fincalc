@@ -27,6 +27,7 @@ import { calculateLoanPayment, buildDisplaySchedule } from '../src/calculations/
 import { calculateStockAverage } from '../src/calculations/stockAverage.ts'
 import { calculateBreakEven } from '../src/calculations/breakEven.ts'
 import { calculateRoi } from '../src/calculations/roi.ts'
+import { calculateCapitalGains, CAPITAL_GAINS_TAX_DATA } from '../src/calculations/capitalGains.ts'
 import { breakEvenChartSvg } from '../src/utils/breakEvenChart.ts'
 
 // Base URL helper for subpaths (default '/')
@@ -889,6 +890,55 @@ for (const t of tools) {
             <p class="text-sm text-teal-800 leading-relaxed">With the default inputs ($10,000.00 invested, $14,500.00 final value, $500.00 incidental costs): total cost $${r.totalCost.toLocaleString()}.00, gross value returned $${r.totalValueReturned.toLocaleString()}.00, net profit $${r.netProfit.toLocaleString()}.00, ROI +${r.roiPercentage.toFixed(2)}%, and a ${mult}× capital multiple. Enter a holding period in the calculator to also see the annualised ROI.</p>
           </section>`
         })() : ''}
+        ${t.slug === 'capital-gains-tax-calculator' ? (() => {
+          const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          const base = { purchasePricePerShare: 50, shares: 200, buyFees: 0, salePricePerShare: 90, sellFees: 0, holdingPeriod: 'long', filingStatus: 'single', otherTaxableIncome: 60000, taxYear: 2026, capitalLosses: 0, stateRatePercent: 0, includeNiit: false }
+          const r = calculateCapitalGains(base)
+          const zeroBand = calculateCapitalGains({ ...base, otherTaxableIncome: 40000 })
+          const straddle = calculateCapitalGains({ ...base, salePricePerShare: 100, otherTaxableIncome: 45000 })
+          const th = CAPITAL_GAINS_TAX_DATA[2026].longTermCeilings
+          const rows = [['Single', th.single], ['Married filing jointly', th.mfj], ['Head of household', th.hoh], ['Married filing separately', th.mfs]]
+          return `
+          <section class="bg-teal-50 p-6 rounded-xl border border-teal-200 mb-8">
+            <h2 class="text-xl font-bold text-teal-900 mb-2">Default Example — Capital Gains Tax at a Glance</h2>
+            <p class="text-sm text-teal-800 leading-relaxed">With the default inputs (200 shares bought at $50.00, sold at $90.00, held more than one year, single filer, $60,000 other taxable income, 2026): cost basis ${money(r.basis)}, proceeds ${money(r.proceeds)}, net gain ${money(r.netGain)}. Long-term federal tax ${money(r.longTermFederalTax)} (the whole gain in the 15% band, since $60,000 exceeds the ${money(r.zeroRateCeiling)} zero-rate ceiling); short-term tax would be ${money(r.shortTermFederalTax)} — holding over a year saves ${money(r.holdingPeriodSaving)}. After-tax proceeds ${money(r.afterTaxProceeds)}.</p>
+          </section>
+          <section class="bg-white p-8 rounded-xl border border-gray-200 mb-8 space-y-6">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">How Capital Gains Tax Works</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">When you sell an asset for more than you paid, the profit is a capital gain. Hold for more than one year and the gain is long-term, taxed at the preferential federal rates of 0%, 15% or 20%. Hold for one year or less and the gain is short-term, taxed as ordinary income at your marginal bracket (IRS Topic No. 409). Your other taxable income fills the long-term bands first: gain below the 0% ceiling for your filing status is taxed at 0%, the part up to the 15% ceiling at 15%, and anything above that at 20%.</p>
+              <p class="text-sm text-gray-600 leading-relaxed">Fees shrink the taxable gain on both sides: buy fees raise your cost basis and sell fees reduce your proceeds. If you accumulated shares at several prices, work out your weighted cost first with our <a href="${withBase('/stock-average-calculator/')}" class="text-teal-700 font-semibold underline">Stock Average Calculator</a>, see the pre-tax return with the <a href="${withBase('/roi-calculator/')}" class="text-teal-700 font-semibold underline">ROI Calculator</a>, and estimate trade commissions with the <a href="${withBase('/commission-calculator/')}" class="text-teal-700 font-semibold underline">Commission Calculator</a>.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">2026 Long-Term Capital Gains Thresholds</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-4">For tax year 2026 (IRS Rev. Proc. 2025-32), long-term gain is taxed at 0% while taxable income stays at or below the first ceiling, at 15% up to the second, and at 20% above it. The calculator also carries the 2025 (Rev. Proc. 2024-40) and 2027 (Rev. Proc. 2026-35) tables.</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border border-gray-200">
+                  <thead><tr class="bg-gray-50"><th class="px-4 py-2.5 font-bold">Filing status</th><th class="px-4 py-2.5 font-bold">0% up to</th><th class="px-4 py-2.5 font-bold">15% up to</th><th class="px-4 py-2.5 font-bold">20% above</th></tr></thead>
+                  <tbody>${rows.map(([label, c]) => `<tr class="border-t border-gray-200"><td class="px-4 py-2.5 font-semibold">${label}</td><td class="px-4 py-2.5">${money(c.zero)}</td><td class="px-4 py-2.5">${money(c.fifteen)}</td><td class="px-4 py-2.5">${money(c.fifteen)}</td></tr>`).join('')}</tbody>
+                </table>
+              </div>
+              <p class="text-xs text-gray-500 mt-3">Ceilings are taxable income (after deductions), not gross income.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Short-Term vs. Long-Term: Worked Examples</h2>
+              <ul class="text-sm text-gray-600 space-y-2 list-disc pl-4 leading-relaxed">
+                <li><strong>Defaults:</strong> $8,000 gain, $60,000 other income, single, 2026 — long-term tax ${money(r.longTermFederalTax)} at 15%; short-term ${money(r.shortTermFederalTax)} at 22%; holding over a year saves ${money(r.holdingPeriodSaving)}.</li>
+                <li><strong>The 0% band:</strong> same $8,000 gain with $40,000 other income — $9,450 of headroom under the ${money(zeroBand.zeroRateCeiling)} ceiling, so long-term federal tax is ${money(zeroBand.longTermFederalTax)}.</li>
+                <li><strong>Straddling the ceiling:</strong> $10,000 gain with $45,000 other income — ${money(straddle.band0Amount)} taxed at 0% and ${money(straddle.band15Amount)} at 15%, total ${money(straddle.longTermFederalTax)}.</li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Capital Losses, NIIT, Crypto and Real Estate</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">Capital losses offset gains dollar for dollar. If losses exceed gains, up to $3,000 of the remaining net loss ($1,500 married filing separately) can offset ordinary income each year, with the excess carried forward. Higher-income taxpayers may also owe the 3.8% Net Investment Income Tax (IRC §1411) above MAGI thresholds of $200,000 (single / head of household), $250,000 (joint) or $125,000 (separate); the calculator approximates MAGI as other taxable income plus the net gain.</p>
+              <p class="text-sm text-gray-600 leading-relaxed">Cryptocurrency is treated as property, so crypto sales follow the same capital gains rules as stocks. Real estate gains use the same federal bands, but a main home can exclude up to $250,000 of gain (single) or $500,000 (joint) under IRS Topic No. 701, which this calculator does not apply. Collectibles (28%), qualified small business stock (§1202), unrecaptured §1250 gain (25%) and wash-sale adjustments are excluded, and state tax is a single flat rate you enter. This is an educational estimate, not tax advice.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Learn More About Capital Gains Tax</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">Read our step-by-step guide: <a href="${withBase('/learn/how-to-calculate-capital-gains-tax-on-a-stock-sale/')}" class="text-teal-700 font-semibold underline">How to Calculate Capital Gains Tax on a Stock Sale</a>.</p>
+            </div>
+          </section>`
+        })() : ''}
         <section class="bg-white p-8 rounded-xl border border-gray-200 mb-8">
           <h2 class="text-xl font-bold text-gray-900 mb-4">Calculation Formula & Methodology</h2>
           <pre class="bg-gray-50 p-4 rounded-lg font-mono text-sm text-gray-800 mb-4">${t.formula}</pre>
@@ -1362,7 +1412,7 @@ function renderStockShell(tool) {
             </section>
             <section class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm">
               <h2 class="text-xl font-extrabold text-[#0F172A] mb-3">Average Cost vs. Official IRS Tax Cost Basis</h2>
-              <p class="text-sm text-[#64748B] leading-relaxed mb-4">It is critical to distinguish an internal portfolio weighted average price from statutory tax cost basis rules when you liquidate shares. Under US federal tax law, the IRS default is First-In, First-Out (FIFO) unless you identify specific lots; average cost is permitted for mutual funds and dividend reinvestment plans. Read our in-depth <a href="${withBase('/learn/how-to-calculate-average-stock-cost/')}" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Average Stock Cost Educational Guide</a> to explore IRS lot rules and numerical examples.</p>
+              <p class="text-sm text-[#64748B] leading-relaxed mb-4">It is critical to distinguish an internal portfolio weighted average price from statutory tax cost basis rules when you liquidate shares. Under US federal tax law, the IRS default is First-In, First-Out (FIFO) unless you identify specific lots; average cost is permitted for mutual funds and dividend reinvestment plans. Read our in-depth <a href="${withBase('/learn/how-to-calculate-average-stock-cost/')}" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Average Stock Cost Educational Guide</a> to explore IRS lot rules and numerical examples, then estimate the tax on a sale with our <a href="${withBase('/capital-gains-tax-calculator/')}" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Capital Gains Tax Calculator</a>.</p>
             </section>
             <section class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm">
               <h2 class="text-xl font-extrabold text-[#0F172A] mb-3">Assumptions &amp; Limitations</h2>

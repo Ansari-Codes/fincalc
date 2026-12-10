@@ -576,7 +576,7 @@ async function handleCopy() {
             </li>
           </ul>
           <p class="text-sm text-[#64748B] leading-relaxed">
-            Read our in-depth <RouterLink to="/learn/how-to-calculate-average-stock-cost/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Average Stock Cost Educational Guide</RouterLink> to explore IRS lot rules and numerical examples.
+            Read our in-depth <RouterLink to="/learn/how-to-calculate-average-stock-cost/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Average Stock Cost Educational Guide</RouterLink> to explore IRS lot rules and numerical examples, then estimate the tax on a sale with our <RouterLink to="/capital-gains-tax-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Capital Gains Tax Calculator</RouterLink>.
           </p>
         </section>
 
