@@ -30,6 +30,9 @@ import CapitalGainsPage from '@/pages/CapitalGainsPage.vue'
 // Same treatment for the CAGR calculator: it has a full prerendered shell,
 // so a lazy route would leave the same mount gap.
 import CagrPage from '@/pages/CagrPage.vue'
+// Same treatment for the APY calculator: it has a full prerendered shell,
+// so a lazy route would leave the same mount gap.
+import ApyPage from '@/pages/ApyPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -116,6 +119,11 @@ const router = createRouter({
       path: '/cagr-calculator/',
       name: 'cagr-calculator',
       component: CagrPage
+    },
+    {
+      path: '/apy-calculator/',
+      name: 'apy-calculator',
+      component: ApyPage
     },
     // Educational Section
     {

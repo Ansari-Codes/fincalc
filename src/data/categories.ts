@@ -42,9 +42,10 @@ export const categories: Record<string, CategoryInfo> = {
       'how-to-calculate-roi',
       'how-to-calculate-capital-gains-tax-on-a-stock-sale',
       'how-to-calculate-cagr',
+      'how-to-calculate-apy',
       'how-long-will-retirement-savings-last'
     ],
-    toolSlugs: ['stock-average-calculator', 'roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator', 'cagr-calculator']
+    toolSlugs: ['stock-average-calculator', 'roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator', 'cagr-calculator', 'apy-calculator']
   },
   'credit-debt': {
     id: 'credit-debt',

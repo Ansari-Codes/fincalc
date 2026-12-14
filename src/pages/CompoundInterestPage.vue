@@ -731,7 +731,7 @@ async function handleCopy() {
             </table>
           </div>
           <p class="text-sm text-[#64748B] leading-relaxed">
-            Daily beats annual by $2,331.47. That is real money, but keep it in proportion: the frequency gap is about 5% of the final balance, while raising the return from 7.5% to 8.5% or adding five more years would each move the result far more. Frequency is worth checking when you compare two accounts; it is not worth chasing at the expense of a better rate or an earlier start.
+            Daily beats annual by $2,331.47. That is real money, but keep it in proportion: the frequency gap is about 5% of the final balance, while raising the return from 7.5% to 8.5% or adding five more years would each move the result far more. Frequency is worth checking when you compare two accounts; it is not worth chasing at the expense of a better rate or an earlier start. The single number that folds frequency into the rate is the APY — convert any nominal rate and compounding frequency with our <RouterLink to="/apy-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APY Calculator</RouterLink>.
           </p>
         </section>
 

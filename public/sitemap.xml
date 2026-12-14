@@ -109,6 +109,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://kitaaab.org/apy-calculator/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Educational Guides -->
   <url>
     <loc>https://kitaaab.org/learn/</loc>
@@ -196,6 +202,12 @@
   </url>
   <url>
     <loc>https://kitaaab.org/learn/how-to-calculate-cagr/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kitaaab.org/learn/how-to-calculate-apy/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

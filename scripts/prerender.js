@@ -29,6 +29,7 @@ import { calculateBreakEven } from '../src/calculations/breakEven.ts'
 import { calculateRoi } from '../src/calculations/roi.ts'
 import { calculateCapitalGains, CAPITAL_GAINS_TAX_DATA } from '../src/calculations/capitalGains.ts'
 import { calculateCagr } from '../src/calculations/cagr.ts'
+import { calculateApy } from '../src/calculations/apy.ts'
 import { breakEvenChartSvg } from '../src/utils/breakEvenChart.ts'
 
 // Base URL helper for subpaths (default '/')
@@ -976,6 +977,57 @@ for (const t of tools) {
             <div>
               <h2 class="text-2xl font-bold text-gray-900 mb-3">Learn More About CAGR</h2>
               <p class="text-sm text-gray-600 leading-relaxed">Read our step-by-step guide: <a href="${withBase('/learn/how-to-calculate-cagr/')}" class="text-teal-700 font-semibold underline">How to Calculate CAGR (Compound Annual Growth Rate)</a>.</p>
+            </div>
+          </section>`
+        })() : ''}
+        ${t.slug === 'apy-calculator' ? (() => {
+          const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          const pct = (n) => n.toFixed(2) + '%'
+          const r = calculateApy({ mode: 'apy', deposit: 10000, nominalRatePercent: 5, compoundingPerYear: 12, years: 1 })
+          const fiveYear = calculateApy({ mode: 'apy', deposit: 10000, nominalRatePercent: 5, compoundingPerYear: 12, years: 5 })
+          const reverse = calculateApy({ mode: 'nominal-rate', apyPercent: 5.12, compoundingPerYear: 12 })
+          const freqRows = [[1, 'Annually'], [2, 'Semi-annually'], [4, 'Quarterly'], [12, 'Monthly'], [365, 'Daily'], [0, 'Continuously']].map(([n, label]) => {
+            const fr = calculateApy({ mode: 'apy', deposit: 10000, nominalRatePercent: 5, compoundingPerYear: n, years: 1 })
+            return `<tr class="border-t border-gray-200"><td class="px-4 py-2.5 font-semibold">${label}</td><td class="px-4 py-2.5">${n === 0 ? '—' : n}</td><td class="px-4 py-2.5">${pct(fr.apyPercent)}</td><td class="px-4 py-2.5">${money(fr.interestEarned)}</td></tr>`
+          }).join('')
+          return `
+          <section class="bg-teal-50 p-6 rounded-xl border border-teal-200 mb-8">
+            <h2 class="text-xl font-bold text-teal-900 mb-2">Default Example — APY at a Glance</h2>
+            <p class="text-sm text-teal-800 leading-relaxed">With the default inputs (${money(r.deposit)} at a ${pct(r.nominalRatePercent)} nominal rate compounded monthly for ${r.years} year): annual percentage yield ${pct(r.apyPercent)}, interest earned ${money(r.interestEarned)}, ending balance ${money(r.endingBalance)}. Switch to "Find the Nominal Rate" to run the formula backwards — an APY of ${pct(reverse.apyPercent)} compounded monthly comes from a nominal rate of about ${pct(reverse.nominalRatePercent)}.</p>
+          </section>
+          <section class="bg-white p-8 rounded-xl border border-gray-200 mb-8 space-y-6">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">What Is APY?</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">The annual percentage yield (APY) is the effective yearly rate you earn on a deposit once compounding is included: APY = (1 + Nominal Rate ÷ n)^n − 1, where n is the number of compounding periods per year (continuous compounding: APY = e^(Nominal Rate) − 1). A 5% nominal rate compounded monthly is an APY of ${pct(r.apyPercent)}, because each month's interest starts earning interest of its own.</p>
+              <p class="text-sm text-gray-600 leading-relaxed">To model a balance growing over many years, with regular contributions, use the <a href="${withBase('/compound-interest-calculator/')}" class="text-teal-700 font-semibold underline">Compound Interest Calculator</a>; to annualise investment growth the same way, the <a href="${withBase('/cagr-calculator/')}" class="text-teal-700 font-semibold underline">CAGR Calculator</a>.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Compounding Frequency at a 5% Nominal Rate</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-4">The same stated rate produces different yields depending on how often interest compounds. On a $10,000 deposit held for one year:</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border border-gray-200">
+                  <thead><tr class="bg-gray-50"><th class="px-4 py-2.5 font-bold">Compounding frequency</th><th class="px-4 py-2.5 font-bold">Periods per year</th><th class="px-4 py-2.5 font-bold">APY</th><th class="px-4 py-2.5 font-bold">Interest on $10,000 (1 year)</th></tr></thead>
+                  <tbody>${freqRows}</tbody>
+                </table>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed mt-4">More frequent compounding always helps, but with sharply diminishing returns: annual to monthly adds $11.62 a year on $10,000, while monthly to daily adds roughly a dollar. Because APY already folds frequency in, compare accounts by APY and the frequency question is settled.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Worked Examples</h2>
+              <ul class="text-sm text-gray-600 space-y-2 list-disc pl-4 leading-relaxed">
+                <li><strong>Defaults:</strong> ${money(r.deposit)} at ${pct(r.nominalRatePercent)} nominal compounded monthly is an APY of ${pct(r.apyPercent)}, earning ${money(r.interestEarned)} in one year for an ending balance of ${money(r.endingBalance)}.</li>
+                <li><strong>Five years:</strong> the same deposit left for ${fiveYear.years} years becomes ${money(fiveYear.endingBalance)}, earning ${money(fiveYear.interestEarned)} — versus $12,500.00 under simple interest, so compounding adds $333.59.</li>
+                <li><strong>Backwards:</strong> an APY of ${pct(reverse.apyPercent)} compounded monthly corresponds to a nominal rate of about ${pct(reverse.nominalRatePercent)}.</li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">APY vs. APR</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">APY is what you earn on savings, with compounding included, so it sits at or above the nominal rate. APR is what you pay to borrow, quoted as a nominal annual rate with compounding left out — on an unpaid credit card balance, interest can itself attract interest, making the effective cost higher than the APR suggests. Compare savings by APY and borrowing by APR, never one against the other. Our guide <a href="${withBase('/learn/apr-vs-interest-rate/')}" class="text-teal-700 font-semibold underline">APR vs. Interest Rate</a> covers the borrowing side, and the <a href="${withBase('/credit-card-apr-calculator/')}" class="text-teal-700 font-semibold underline">Credit Card APR Calculator</a> models what a card balance costs to clear.</p>
+              <p class="text-sm text-gray-600 leading-relaxed">Because APY already includes compounding, two accounts can be compared by APY alone even at different frequencies. What APY does not tell you is the conditions — fixed or variable rate, minimum balance, withdrawal limits, fees. APY is also a nominal, pre-tax figure that does not subtract inflation. For a long-term goal, set the yield against the contributions required with the <a href="${withBase('/retirement-savings-calculator/')}" class="text-teal-700 font-semibold underline">Retirement Savings Calculator</a>.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Learn More About APY</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">Read our step-by-step guide: <a href="${withBase('/learn/how-to-calculate-apy/')}" class="text-teal-700 font-semibold underline">How to Calculate APY (Annual Percentage Yield)</a>.</p>
             </div>
           </section>`
         })() : ''}

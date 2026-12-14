@@ -231,7 +231,7 @@ export const tools: ToolItem[] = [
         answer: 'No. A <a href="/learn/how-to-calculate-break-even-point/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">break-even analysis</a> finds the sales or output level at which a business covers all its costs — it is about business pricing, not card interest. This calculator works out the interest and payoff time on a credit card balance.'
       }
     ],
-    relatedToolSlugs: ['debt-payoff-planner', 'loan-payment-calculator'],
+    relatedToolSlugs: ['debt-payoff-planner', 'loan-payment-calculator', 'apy-calculator'],
     relatedArticleSlugs: ['apr-vs-interest-rate', 'debt-snowball-vs-debt-avalanche']
   },
   {
@@ -260,7 +260,7 @@ export const tools: ToolItem[] = [
       },
       {
         question: 'How does compounding frequency change the result?',
-        answer: 'The more frequently interest is compounded (e.g., daily vs. annually), the sooner accrued interest begins generating its own interest, resulting in a slightly higher effective annual yield.'
+        answer: 'The more frequently interest is compounded (e.g., daily vs. annually), the sooner accrued interest begins generating its own interest, resulting in a slightly higher effective annual yield. That effective yield is the APY: at a 5% nominal rate it is 5.00% compounded annually, 5.12% monthly and 5.13% daily — work out any rate and frequency with our <a href="/apy-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APY Calculator</a>.'
       },
       {
         question: 'What is the difference between simple and compound interest?',
@@ -287,7 +287,7 @@ export const tools: ToolItem[] = [
         answer: 'Yes, a little. On the same $10,000 plus $500 a month at 7.5% over 20 years, contributing at the beginning of each month ends at $323,203.94 instead of $321,473.53 — $1,730.41 more — because each contribution gets one extra month of growth. The effect is small next to starting early or contributing more, but if your money arrives at the start of the month, choose the “beginning” setting in the calculator.'
       }
     ],
-    relatedToolSlugs: ['retirement-savings-calculator', 'how-long-will-my-money-last', 'stock-average-calculator', 'cagr-calculator'],
+    relatedToolSlugs: ['retirement-savings-calculator', 'how-long-will-my-money-last', 'stock-average-calculator', 'cagr-calculator', 'apy-calculator'],
     relatedArticleSlugs: ['how-to-calculate-retirement-savings-goal', 'how-long-will-retirement-savings-last']
   },
   {
@@ -382,7 +382,7 @@ export const tools: ToolItem[] = [
         answer: 'Employer match dollars count directly toward your total accumulation. Subtract annual employer matching funds from your required annual contribution to determine the net out-of-pocket savings needed from your paycheck.'
       }
     ],
-    relatedToolSlugs: ['how-long-will-my-money-last', 'compound-interest-calculator'],
+    relatedToolSlugs: ['how-long-will-my-money-last', 'compound-interest-calculator', 'apy-calculator'],
     relatedArticleSlugs: ['how-to-calculate-retirement-savings-goal', 'how-long-will-retirement-savings-last']
   },
   {
@@ -624,7 +624,55 @@ export const tools: ToolItem[] = [
         answer: 'A simple average of yearly returns ignores compounding and overstates growth when returns swing. A +50% year followed by a −50% year averages 0%, yet $1,000 becomes $1,500 and then $750 — a 25% loss. CAGR captures that: (750 ÷ 1000)^(1/2) − 1 = −13.40% a year. The wider the swings, the bigger the gap between the average return and the CAGR.'
       }
     ],
-    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator', 'stock-average-calculator'],
+    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator', 'stock-average-calculator', 'apy-calculator'],
     relatedArticleSlugs: ['how-to-calculate-cagr', 'how-to-calculate-roi']
+  },
+  {
+    id: 'apy-calculator',
+    slug: 'apy-calculator',
+    path: '/apy-calculator/',
+    name: 'APY Calculator',
+    title: 'APY Calculator – Annual Percentage Yield',
+    shortDescription: 'Find the annual percentage yield for any compounding frequency.',
+    fullDescription: 'Calculate annual percentage yield (APY) from a nominal rate and compounding frequency — or find the nominal rate behind an APY. Free APY calculator.',
+    category: 'investing',
+    categoryName: 'Investing',
+    icon: 'LineChart',
+    formula: 'APY = (1 + Nominal Rate ÷ n)^n − 1, where n = compounding periods per year\nContinuous: APY = e^(Nominal Rate) − 1\nEnding Balance = Deposit × (1 + APY)^Years\nNominal Rate = n × [(1 + APY)^(1 ÷ n) − 1]',
+    assumptions: [
+      'Assumes the nominal interest rate stays fixed for the whole period. Variable-rate savings accounts can raise or lower the rate at any time, which changes the APY you actually earn.',
+      'Assumes interest is left in the account to compound and no money is added or withdrawn during the period.',
+      'Excludes account fees, minimum-balance requirements, taxes and inflation, any of which can reduce the yield you keep.',
+      'APY already includes the effect of compounding within the year, so APYs from different banks can be compared directly even when they compound at different frequencies.',
+      'Calculations run locally in your browser without transmitting entered deposits or rates to our servers.'
+    ],
+    faqs: [
+      {
+        question: 'What is APY (annual percentage yield)?',
+        answer: 'APY is the effective annual rate you earn on a deposit once compounding is included. A nominal rate of 5% compounded monthly has an APY of 5.12%, because each month’s interest starts earning interest of its own: (1 + 0.05 ÷ 12)^12 − 1 = 5.1162%, which rounds to 5.12%. On $10,000 that is $511.62 of interest in one year instead of the $500.00 the nominal rate alone suggests.'
+      },
+      {
+        question: 'What is the difference between APY and APR?',
+        answer: 'APY is what you earn on savings, with compounding included; APR is what you pay to borrow, quoted as a nominal annual rate without compounding folded in. That is why the APY on a deposit is always at or above its nominal rate, while a credit card APR understates the effective cost if interest compounds on an unpaid balance. Our guide <a href="/learn/apr-vs-interest-rate/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APR vs. Interest Rate</a> covers the borrowing side in full.'
+      },
+      {
+        question: 'How do I calculate APY?',
+        answer: 'Divide the nominal rate by the number of compounding periods per year, add 1, raise to the power of that number of periods, then subtract 1: APY = (1 + r ÷ n)^n − 1. For 5% compounded monthly, (1 + 0.05 ÷ 12)^12 − 1 = 5.12%. For daily compounding use n = 365, and for continuous compounding APY = e^r − 1. Enter your rate above and the calculator does the exponent for you.'
+      },
+      {
+        question: 'How much difference does daily vs. monthly compounding make?',
+        answer: 'Less than most people expect. At a 5% nominal rate, monthly compounding gives an APY of 5.1162% and daily compounding 5.1267% — both round to about 5.12–5.13%. On $10,000 for one year that is $512.67 of interest instead of $511.62, roughly a dollar more. The nominal rate and the APY itself matter far more than the frequency behind them.'
+      },
+      {
+        question: 'What is a good APY?',
+        answer: 'There is no fixed benchmark — savings APYs move with market interest rates, so a rate that is competitive today may not be next year. Compare accounts by APY rather than nominal rate, because APY already includes compounding, and check the conditions attached: minimum balances, withdrawal limits, fees and whether the rate is fixed or variable. A slightly lower APY with no fees or restrictions can leave you better off than a headline rate you cannot actually keep.'
+      },
+      {
+        question: 'Is APY the same as the interest rate?',
+        answer: 'No. The nominal interest rate is the stated yearly rate before compounding; APY is the effective rate after compounding within the year. They are equal only when interest compounds once a year. At 5% nominal, the APY is 5.00% compounded annually, 5.06% semi-annually, 5.09% quarterly, 5.12% monthly and 5.13% daily — the same stated rate, five different yields.'
+      }
+    ],
+    relatedToolSlugs: ['compound-interest-calculator', 'credit-card-apr-calculator', 'cagr-calculator', 'retirement-savings-calculator'],
+    relatedArticleSlugs: ['how-to-calculate-apy', 'apr-vs-interest-rate']
   }
 ]

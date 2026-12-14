@@ -319,7 +319,7 @@ export const articles: ArticleItem[] = [
       },
       {
         question: 'What is the difference between APR and APY / EAR?',
-        answer: 'APR represents the annualized rate of simple interest without compounding. APY (Annual Percentage Yield) or EAR (Effective Annual Rate) accounts for the compounding effect of interest added back to the principal during the year.'
+        answer: 'APR represents the annualized rate of simple interest without compounding. APY (Annual Percentage Yield) or EAR (Effective Annual Rate) accounts for the compounding effect of interest added back to the principal during the year. On the savings side, our <a href="/apy-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APY Calculator</a> converts any nominal rate and compounding frequency into the effective yield, and <a href="/learn/how-to-calculate-apy/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">How to Calculate APY</a> walks through the formula step by step.'
       },
       {
         question: 'Can I avoid paying credit card APR interest entirely?',
@@ -1459,5 +1459,97 @@ export const articles: ArticleItem[] = [
       }
     ],
     relatedToolSlug: 'cagr-calculator'
+  },
+  {
+    id: 'how-to-calculate-apy',
+    slug: 'how-to-calculate-apy',
+    path: '/learn/how-to-calculate-apy/',
+    title: 'How to Calculate APY (Annual Percentage Yield)',
+    seoTitle: 'How to Calculate APY',
+    metaDescription: 'Learn how to calculate APY step by step: the annual percentage yield formula, compounding frequency table, APY vs APR, and worked examples.',
+    readTime: '6 min read',
+    lastReviewed: 'December 2026',
+    category: 'Investing',
+    summary: 'APY is the rate you actually earn on a deposit once compounding is included. Here is the formula, a frequency-by-frequency comparison at 5%, and why APY — not the nominal rate — is the number to compare between savings accounts.',
+    sections: [
+      {
+        heading: 'What APY means',
+        paragraphs: [
+          'The <strong class="text-[#0F172A]">annual percentage yield (APY)</strong> is the effective yearly rate you earn on a deposit after compounding is taken into account. A bank may state a nominal interest rate of 5%, but if interest is credited monthly, each month’s interest starts earning interest of its own — so over a year you earn slightly more than 5% of your deposit. APY captures that extra amount in a single percentage.',
+          'You need two inputs: the nominal (stated) annual rate, and how often interest compounds — annually, semi-annually, quarterly, monthly, daily, or continuously. Run any combination instantly with our free <a href="/apy-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APY calculator</a>; the steps below show what it is doing so you can check a bank’s quoted yield by hand.'
+        ],
+        formulaBox: 'APY = (1 + Nominal Rate ÷ n)^n − 1, where n = compounding periods per year\nContinuous compounding: APY = e^(Nominal Rate) − 1\nEnding Balance = Deposit × (1 + APY)^Years'
+      },
+      {
+        heading: 'Step by step: 5% compounded monthly',
+        paragraphs: [
+          'Take a $10,000 deposit at a 5% nominal rate, compounded monthly. Divide the nominal rate by 12 to get the monthly rate, add 1, raise it to the power of 12, and subtract 1. The exponent is the step that does the work — simply dividing 5% by 12 and multiplying by 12 again just gives back 5%, because it pretends interest never earns interest.'
+        ],
+        exampleBox: {
+          title: 'Worked Example: A 5.12% APY',
+          details: [
+            'Nominal rate 5%; compounding monthly, so n = 12; deposit $10,000.00.',
+            'Monthly rate = 5% ÷ 12 = 0.4167% per month.',
+            'APY = (1 + 0.05 ÷ 12)^12 − 1 = 5.1162%, which rounds to 5.12%.',
+            'Interest after one year = $10,000.00 × 5.1162% = $511.62, for an ending balance of $10,511.62 — $11.62 more than the $500.00 the nominal rate alone suggests.'
+          ]
+        }
+      },
+      {
+        heading: 'Compounding frequency: how much does it matter?',
+        paragraphs: [
+          'Hold the nominal rate at 5% and vary only the frequency. Compounded annually, the APY is exactly <strong class="text-[#0F172A]">5.00%</strong> ($500.00 on $10,000 in a year). Semi-annually it is <strong class="text-[#0F172A]">5.06%</strong> ($506.25), quarterly <strong class="text-[#0F172A]">5.09%</strong> ($509.45), monthly <strong class="text-[#0F172A]">5.12%</strong> ($511.62), and daily <strong class="text-[#0F172A]">5.13%</strong> ($512.67). Even the theoretical limit, continuous compounding, reaches only <strong class="text-[#0F172A]">5.13%</strong> ($512.71).',
+          'Two lessons follow. First, more frequent compounding always helps, but with sharply diminishing returns: moving from annual to monthly adds $11.62 a year on $10,000, while moving from monthly to daily adds roughly a dollar. Second, because APY already folds frequency in, you never need to adjust for it yourself — compare the APYs and the frequency question is settled. To model a deposit growing over many years, with or without regular contributions, use the <a href="/compound-interest-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Compound Interest Calculator</a>.'
+        ]
+      },
+      {
+        heading: 'Longer horizons and simple interest',
+        paragraphs: [
+          'Leave that $10,000 at 5% compounded monthly for five years and it becomes $10,000 × (1 + 0.05 ÷ 12)^60 = <strong class="text-[#0F172A]">$12,833.59</strong>, earning $2,833.59 of interest. Simple interest at the same 5% — interest paid only on the original deposit, never on past interest — would end at $12,500.00. Compounding adds <strong class="text-[#0F172A]">$333.59</strong> over the five years, and the gap widens every year because the balance the interest applies to keeps growing.',
+          'The calculator also runs the formula backwards: given a quoted APY, it finds the nominal rate behind it. An APY of 5.12% compounded monthly corresponds to a nominal rate of about <strong class="text-[#0F172A]">5.00%</strong> — useful when a bank advertises the yield but you want the stated rate, or when you are checking that a quoted APY matches the rate and frequency in the account terms.'
+        ]
+      },
+      {
+        heading: 'APY vs. APR: earning versus borrowing',
+        paragraphs: [
+          'APY and APR sound alike but sit on opposite sides of your finances. <strong class="text-[#0F172A]">APY is what you earn</strong> on savings, with compounding included, so it is always at or above the nominal rate. <strong class="text-[#0F172A]">APR is what you pay</strong> to borrow, quoted as a nominal annual rate with compounding left out — on a credit card, interest charged on an unpaid balance can itself attract interest, making the effective cost higher than the APR suggests.',
+          'Our guide <a href="/learn/apr-vs-interest-rate/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">APR vs. Interest Rate</a> covers the borrowing side, including how fees push a mortgage APR above its stated rate, and the <a href="/credit-card-apr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Credit Card APR Calculator</a> models what a card balance actually costs to clear. The rule of thumb: compare savings accounts by APY, compare loans and cards by APR, and never compare one against the other directly.'
+        ]
+      },
+      {
+        heading: 'Comparing savings accounts by APY',
+        paragraphs: [
+          'Because APY standardises compounding, it is the right headline number for ranking deposit accounts — but it is not the whole story. Check whether the rate is fixed or variable (a variable APY can be cut at any time), what minimum balance earns the quoted yield, whether withdrawals are limited, and what fees apply. A slightly lower APY with no conditions can leave you ahead of a headline rate that requires a large balance or penalises access to your money.',
+          'Finally, APY is a nominal, pre-tax figure: it does not subtract inflation or the tax due on interest. For long-term goals, set the yield you earn against the growth you need — the <a href="/retirement-savings-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Retirement Savings Calculator</a> works out the contributions required, and the <a href="/cagr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">CAGR Calculator</a> annualises investment growth the same way APY annualises deposit interest.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'How do I calculate APY?',
+        answer: 'Divide the nominal rate by the number of compounding periods per year, add 1, raise to the power of that number of periods, then subtract 1: APY = (1 + r ÷ n)^n − 1. For 5% compounded monthly, (1 + 0.05 ÷ 12)^12 − 1 = 5.12%. Use n = 365 for daily compounding, and APY = e^r − 1 for continuous compounding. Our APY calculator does the exponent for you.'
+      },
+      {
+        question: 'What is the difference between APY and APR?',
+        answer: 'APY is what you earn on savings, with compounding included; APR is what you pay to borrow, quoted as a nominal annual rate without compounding folded in. Compare savings accounts by APY and loans or credit cards by APR — never one against the other. See our APR vs. Interest Rate guide for the borrowing side.'
+      },
+      {
+        question: 'How much difference does daily vs. monthly compounding make?',
+        answer: 'Very little. At a 5% nominal rate, monthly compounding gives an APY of 5.1162% and daily compounding 5.1267%. On $10,000 for one year that is $512.67 of interest instead of $511.62 — roughly a dollar more. The rate itself matters far more than the frequency behind it.'
+      },
+      {
+        question: 'What is a good APY?',
+        answer: 'There is no fixed benchmark — savings APYs move with market interest rates. Compare accounts by APY rather than nominal rate, since APY already includes compounding, and check the conditions: minimum balances, withdrawal limits, fees, and whether the rate is fixed or variable. A slightly lower APY with no restrictions can beat a headline rate you cannot actually keep.'
+      },
+      {
+        question: 'Is APY the same as the interest rate?',
+        answer: 'No. The nominal interest rate is the stated yearly rate before compounding; APY is the effective rate after compounding within the year. They match only with annual compounding. At 5% nominal, the APY is 5.00% annually, 5.06% semi-annually, 5.09% quarterly, 5.12% monthly and 5.13% daily.'
+      },
+      {
+        question: 'How do I find the nominal rate from an APY?',
+        answer: 'Reverse the formula: nominal rate = n × [(1 + APY)^(1 ÷ n) − 1], where n is the compounding periods per year (or ln(1 + APY) for continuous compounding). An APY of 5.12% compounded monthly comes from a nominal rate of about 5.00%. The calculator’s “Find the Nominal Rate” mode does this for any frequency.'
+      }
+    ],
+    relatedToolSlug: 'apy-calculator'
   }
 ]
