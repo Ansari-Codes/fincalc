@@ -28,6 +28,7 @@ import { calculateStockAverage } from '../src/calculations/stockAverage.ts'
 import { calculateBreakEven } from '../src/calculations/breakEven.ts'
 import { calculateRoi } from '../src/calculations/roi.ts'
 import { calculateCapitalGains, CAPITAL_GAINS_TAX_DATA } from '../src/calculations/capitalGains.ts'
+import { calculateCagr } from '../src/calculations/cagr.ts'
 import { breakEvenChartSvg } from '../src/utils/breakEvenChart.ts'
 
 // Base URL helper for subpaths (default '/')
@@ -887,7 +888,7 @@ for (const t of tools) {
           return `
           <section class="bg-teal-50 p-6 rounded-xl border border-teal-200 mb-8">
             <h2 class="text-xl font-bold text-teal-900 mb-2">Default Example — ROI at a Glance</h2>
-            <p class="text-sm text-teal-800 leading-relaxed">With the default inputs ($10,000.00 invested, $14,500.00 final value, $500.00 incidental costs): total cost $${r.totalCost.toLocaleString()}.00, gross value returned $${r.totalValueReturned.toLocaleString()}.00, net profit $${r.netProfit.toLocaleString()}.00, ROI +${r.roiPercentage.toFixed(2)}%, and a ${mult}× capital multiple. Enter a holding period in the calculator to also see the annualised ROI.</p>
+            <p class="text-sm text-teal-800 leading-relaxed">With the default inputs ($10,000.00 invested, $14,500.00 final value, $500.00 incidental costs): total cost $${r.totalCost.toLocaleString()}.00, gross value returned $${r.totalValueReturned.toLocaleString()}.00, net profit $${r.netProfit.toLocaleString()}.00, ROI +${r.roiPercentage.toFixed(2)}%, and a ${mult}× capital multiple. Enter a holding period in the calculator to also see the annualised ROI — the compound annual growth rate, which our <a href="${withBase('/cagr-calculator/')}" class="text-teal-700 font-semibold underline">CAGR Calculator</a> works out directly from a beginning and ending value.</p>
           </section>`
         })() : ''}
         ${t.slug === 'capital-gains-tax-calculator' ? (() => {
@@ -936,6 +937,45 @@ for (const t of tools) {
             <div>
               <h2 class="text-2xl font-bold text-gray-900 mb-3">Learn More About Capital Gains Tax</h2>
               <p class="text-sm text-gray-600 leading-relaxed">Read our step-by-step guide: <a href="${withBase('/learn/how-to-calculate-capital-gains-tax-on-a-stock-sale/')}" class="text-teal-700 font-semibold underline">How to Calculate Capital Gains Tax on a Stock Sale</a>.</p>
+            </div>
+          </section>`
+        })() : ''}
+        ${t.slug === 'cagr-calculator' ? (() => {
+          const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          const pct = (n) => n.toFixed(2) + '%'
+          const r = calculateCagr({ mode: 'cagr', beginningValue: 10000, endingValue: 16105.10, years: 5 })
+          const fund = calculateCagr({ mode: 'cagr', beginningValue: 5000, endingValue: 9000, years: 7 })
+          const trap = calculateCagr({ mode: 'cagr', beginningValue: 1000, endingValue: 750, years: 2 })
+          const fwd = calculateCagr({ mode: 'future-value', beginningValue: 10000, cagrPercent: 8, years: 10 })
+          const sp = calculateCagr({ mode: 'cagr', beginningValue: 100, endingValue: 1157598.95, years: 98 })
+          return `
+          <section class="bg-teal-50 p-6 rounded-xl border border-teal-200 mb-8">
+            <h2 class="text-xl font-bold text-teal-900 mb-2">Default Example — CAGR at a Glance</h2>
+            <p class="text-sm text-teal-800 leading-relaxed">With the default inputs (${money(r.beginningValue)} growing to ${money(r.endingValue)} over ${r.years} years): compound annual growth rate ${pct(r.cagrPercent)} per year, total growth ${pct(r.totalGrowthPercent)} (${money(r.gain)}), doubling time ${r.doublingTimeYears.toFixed(2)} years. Switch to "Project Future Value" to run the formula forwards — for example ${money(fwd.beginningValue)} at ${pct(fwd.cagrPercent)} for ${fwd.years} years becomes ${money(fwd.endingValue)}.</p>
+          </section>
+          <section class="bg-white p-8 rounded-xl border border-gray-200 mb-8 space-y-6">
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">What Is CAGR?</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">The compound annual growth rate (CAGR) is the single yearly rate that connects a beginning value to an ending value over a number of years, as if growth had been perfectly smooth and compounded once a year: CAGR = (Ending Value ÷ Beginning Value)^(1 ÷ Years) − 1. Real investments never grow smoothly — CAGR irons out the ups and downs so investments held for different lengths of time can be compared on the same yearly scale.</p>
+              <p class="text-sm text-gray-600 leading-relaxed">The total growth over the period is the ROI, which our <a href="${withBase('/roi-calculator/')}" class="text-teal-700 font-semibold underline">ROI Calculator</a> works out; CAGR is what that total means per year. To model regular contributions on top of growth, use the <a href="${withBase('/compound-interest-calculator/')}" class="text-teal-700 font-semibold underline">Compound Interest Calculator</a>, and to estimate the tax when you sell, the <a href="${withBase('/capital-gains-tax-calculator/')}" class="text-teal-700 font-semibold underline">Capital Gains Tax Calculator</a>.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Worked Examples</h2>
+              <ul class="text-sm text-gray-600 space-y-2 list-disc pl-4 leading-relaxed">
+                <li><strong>Defaults:</strong> ${money(r.beginningValue)} to ${money(r.endingValue)} in ${r.years} years is a CAGR of exactly ${pct(r.cagrPercent)}, because 1.1 multiplied by itself five times is 1.61051. Doubling time ${r.doublingTimeYears.toFixed(2)} years (Rule of 72 estimate: 7.2 years).</li>
+                <li><strong>A fund:</strong> ${money(fund.beginningValue)} to ${money(fund.endingValue)} in ${fund.years} years is ${pct(fund.totalGrowthPercent)} in total, a CAGR of ${pct(fund.cagrPercent)} per year.</li>
+                <li><strong>The long run:</strong> $100 in US broad equities at the beginning of 1928 grew to $1,157,598.95 by year-end 2025 with dividends reinvested — a CAGR of ${pct(sp.cagrPercent)} a year over 98 years (NYU Stern / Damodaran historical returns data). Historical context, not a forecast.</li>
+                <li><strong>Projecting forward:</strong> ${money(fwd.beginningValue)} at an assumed ${pct(fwd.cagrPercent)} for ${fwd.years} years becomes ${money(fwd.endingValue)}, a gain of ${money(fwd.gain)}.</li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">CAGR vs. Average Return and ROI</h2>
+              <p class="text-sm text-gray-600 leading-relaxed mb-3">Averaging yearly returns is the classic trap: a +50% year followed by a −50% year averages 0%, yet $1,000 becomes $1,500, then $750. CAGR tells the truth — (750 ÷ 1,000)^(1/2) − 1 = ${pct(trap.cagrPercent)} per year. ROI, meanwhile, is the total percentage gain and ignores time: ${money(r.beginningValue)} to ${money(r.endingValue)} is a ${pct(r.totalGrowthPercent)} ROI whether it took 5 years or 15, while the CAGR falls from ${pct(r.cagrPercent)} a year to about 3.23% a year. Our guide <a href="${withBase('/learn/how-to-calculate-roi/')}" class="text-teal-700 font-semibold underline">How to Calculate ROI</a> compares ROI, CAGR and IRR side by side.</p>
+              <p class="text-sm text-gray-600 leading-relaxed">CAGR smooths volatility, assumes no money was added or withdrawn during the period (that needs IRR or XIRR), and describes the past only — a historical CAGR is not a promise that the same rate will continue. If you built a position through several purchases, find the weighted beginning cost with the <a href="${withBase('/stock-average-calculator/')}" class="text-teal-700 font-semibold underline">Stock Average Calculator</a> first.</p>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900 mb-3">Learn More About CAGR</h2>
+              <p class="text-sm text-gray-600 leading-relaxed">Read our step-by-step guide: <a href="${withBase('/learn/how-to-calculate-cagr/')}" class="text-teal-700 font-semibold underline">How to Calculate CAGR (Compound Annual Growth Rate)</a>.</p>
             </div>
           </section>`
         })() : ''}

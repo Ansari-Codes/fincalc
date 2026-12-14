@@ -27,6 +27,9 @@ import CompoundInterestPage from '@/pages/CompoundInterestPage.vue'
 // Same treatment for the capital gains tax calculator: it has a full
 // prerendered shell, so a lazy route would leave the same mount gap.
 import CapitalGainsPage from '@/pages/CapitalGainsPage.vue'
+// Same treatment for the CAGR calculator: it has a full prerendered shell,
+// so a lazy route would leave the same mount gap.
+import CagrPage from '@/pages/CagrPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -108,6 +111,11 @@ const router = createRouter({
       path: '/capital-gains-tax-calculator/',
       name: 'capital-gains-tax-calculator',
       component: CapitalGainsPage
+    },
+    {
+      path: '/cagr-calculator/',
+      name: 'cagr-calculator',
+      component: CagrPage
     },
     // Educational Section
     {

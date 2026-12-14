@@ -200,7 +200,7 @@ export const articles: ArticleItem[] = [
         paragraphs: [
           'Different financial scenarios demand distinct analytical tools. Here is how ROI compares with alternative performance metrics:',
           '1. <strong class="text-[#0F172A]">Simple ROI:</strong> Best for single-period transactions, marketing campaign spend, or quick holding period summaries where time is fixed or irrelevant.',
-          '2. <strong class="text-[#0F172A]">CAGR (Compound Annual Growth Rate):</strong> The gold standard for measuring annual geometric growth of buy-and-hold investments (such as index funds or stocks) across multi-year horizons. See how long-term compounding scales using our <a href="/compound-interest-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Compound Interest Calculator</a>.',
+          '2. <strong class="text-[#0F172A]">CAGR (Compound Annual Growth Rate):</strong> The gold standard for measuring annual geometric growth of buy-and-hold investments (such as index funds or stocks) across multi-year horizons. Work it out with our <a href="/cagr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">CAGR calculator</a>, read <a href="/learn/how-to-calculate-cagr/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">how to calculate CAGR</a> step by step, or see how long-term compounding scales using our <a href="/compound-interest-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Compound Interest Calculator</a>.',
           '3. <strong class="text-[#0F172A]">IRR (Internal Rate of Return):</strong> The discount rate that equates the Net Present Value (NPV) of all future cash flows to zero. IRR is essential for complex investments involving irregular capital injections and staggered cash distributions, such as private equity or multi-tenant commercial real estate.',
           'For a business project, ROI answers whether the project paid off; <a href="/learn/how-to-calculate-break-even-point/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">break-even analysis</a> answers how much you must sell before it starts paying off. Run break-even first to test viability, then ROI to judge the return on the capital committed.'
         ],
@@ -1367,5 +1367,97 @@ export const articles: ArticleItem[] = [
       }
     ],
     relatedToolSlug: 'capital-gains-tax-calculator'
+  },
+  {
+    id: 'how-to-calculate-cagr',
+    slug: 'how-to-calculate-cagr',
+    path: '/learn/how-to-calculate-cagr/',
+    title: 'How to Calculate CAGR (Compound Annual Growth Rate)',
+    seoTitle: 'How to Calculate CAGR',
+    metaDescription: 'Learn how to calculate CAGR step by step: the compound annual growth rate formula, worked examples, CAGR vs average return and CAGR vs ROI.',
+    readTime: '6 min read',
+    lastReviewed: 'December 2026',
+    category: 'Investing',
+    summary: 'CAGR turns any beginning value, ending value and holding period into one equivalent yearly growth rate. Here is the formula, three worked examples, and the two traps that make average returns and total ROI mislead.',
+    sections: [
+      {
+        heading: 'What CAGR means',
+        paragraphs: [
+          'The <strong class="text-[#0F172A]">compound annual growth rate (CAGR)</strong> is the single yearly rate that would carry an investment from its beginning value to its ending value over a set number of years if growth had been perfectly smooth, compounding once a year. Real investments lurch up and down; CAGR deliberately irons out that path so investments held for different lengths of time can be compared on the same yearly scale.',
+          'You need only three inputs: the beginning value, the ending value, and the number of years between them (fractional years, such as 2.5, work fine). Run any set of figures instantly with our free <a href="/cagr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">CAGR calculator</a> — the steps below show what it is doing so you can check the result by hand.'
+        ],
+        formulaBox: 'CAGR = (Ending Value ÷ Beginning Value)^(1 ÷ Years) − 1\nFuture Value = Beginning Value × (1 + CAGR)^Years'
+      },
+      {
+        heading: 'Step by step: $10,000 to $16,105.10 in 5 years',
+        paragraphs: [
+          'Start with the cleanest possible case. Divide the ending value by the beginning value to get the total growth multiple, take the years-th root of that multiple, and subtract 1. The root is the step most people skip — dividing the total growth by the number of years is not CAGR, because growth compounds on itself.'
+        ],
+        exampleBox: {
+          title: 'Worked Example: A 10.00% CAGR',
+          details: [
+            'Beginning value $10,000.00; ending value $16,105.10; holding period 5 years.',
+            'Growth multiple = $16,105.10 ÷ $10,000.00 = 1.61051 (a total growth of 61.05%).',
+            'CAGR = 1.61051^(1/5) − 1 = 1.10 − 1 = 10.00% per year, because 1.1 multiplied by itself five times is exactly 1.61051.',
+            'At 10.00% a year, money doubles in ln(2) ÷ ln(1.1) = 7.27 years. The Rule of 72 shortcut estimates 72 ÷ 10 = 7.2 years — close, but an approximation.'
+          ]
+        }
+      },
+      {
+        heading: 'Two more examples: a fund and the long run',
+        paragraphs: [
+          'Suppose a fund grows from <strong class="text-[#0F172A]">$5,000 to $9,000 over 7 years</strong>. The total growth is 80.00%, but the CAGR is (9,000 ÷ 5,000)^(1/7) − 1 = <strong class="text-[#0F172A]">8.76% per year</strong> — the figure to set against any other seven-year investment. Quoting the 80% alone, without the seven years, would flatter it next to a fund that gained 80% in three.',
+          'At the other extreme of horizon, US broad equities with dividends reinvested turned $100 at the beginning of 1928 into $1,157,598.95 by year-end 2025. Over 98 years that is a CAGR of <strong class="text-[#0F172A]">10.02% a year</strong> nominal, according to the <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" target="_blank" rel="noopener noreferrer" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">NYU Stern / Damodaran historical returns data</a>. Treat it as historical context for what a diversified equity index has done across crashes and booms — not as a promise for any future decade or any single stock.'
+        ]
+      },
+      {
+        heading: 'The average-return trap',
+        paragraphs: [
+          'The most common CAGR mistake is averaging the yearly returns instead. Take a <strong class="text-[#0F172A]">+50%</strong> year followed by a <strong class="text-[#0F172A]">−50%</strong> year. The simple average is 0%, which sounds like breaking even — but $1,000 grows to $1,500, then falls to $750. You lost a quarter of your money at a “0% average return.”',
+          'CAGR captures the compounding the average ignores: (750 ÷ 1,000)^(1/2) − 1 = <strong class="text-[#0F172A]">−13.40% per year</strong>. Losses hurt more than equal-sized gains help, because each percentage applies to a different base. The wider the year-to-year swings, the larger the gap between the average return and the CAGR — which is why performance figures worth trusting are geometric (CAGR-style), not arithmetic averages.'
+        ]
+      },
+      {
+        heading: 'CAGR vs. ROI: total versus yearly',
+        paragraphs: [
+          'ROI and CAGR answer different questions about the same journey. ROI is the total percentage gain and ignores time: $10,000 to $16,105.10 is a 61.05% ROI whether it took 5 years or 15. CAGR adds the clock: 10.00% a year over 5 years, but only about 3.23% a year stretched over 15. Neither number is wrong; quoting the ROI without the holding period is what misleads.',
+          'Our guide <a href="/learn/how-to-calculate-roi/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">How to Calculate ROI</a> sets ROI, CAGR and IRR side by side, and the <a href="/roi-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">ROI Calculator</a> shows the total. A useful habit: report both — the total return, and the CAGR that annualises it. If you built the position through several purchases, find the weighted beginning cost with the <a href="/stock-average-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Stock Average Calculator</a> first, and model adding regular contributions with the <a href="/compound-interest-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Compound Interest Calculator</a>.'
+        ]
+      },
+      {
+        heading: 'Projecting forward, and when CAGR misleads',
+        paragraphs: [
+          'Run the formula backwards to project: future value = beginning value × (1 + CAGR)^years. At an assumed 8% for 10 years, $10,000 becomes $10,000 × 1.08^10 = <strong class="text-[#0F172A]">$21,589.25</strong>. The calculator\'s “Project Future Value” mode does this — but remember the output is only as honest as the rate you assume. Feeding a past CAGR into a projection assumes the future repeats it exactly.',
+          'Three limits to keep in mind. First, CAGR smooths volatility: two investments with the same CAGR can have had very different worst years, and the smoother one was easier to hold. Second, it assumes no money was added or withdrawn along the way; regular contributions or withdrawals need a money-weighted measure such as IRR or XIRR. Third, it is nominal and pre-tax unless your values already reflect fees, inflation and tax — when you sell, estimate the tax bill with the <a href="/capital-gains-tax-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">Capital Gains Tax Calculator</a>.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'How do I calculate CAGR?',
+        answer: 'Divide the ending value by the beginning value, raise the result to the power of 1 divided by the number of years, then subtract 1: CAGR = (Ending ÷ Beginning)^(1 ÷ Years) − 1. For example, $5,000 growing to $9,000 over 7 years gives (9000 ÷ 5000)^(1/7) − 1 = 8.76% per year. Our CAGR calculator does the exponent for you, including fractional years.'
+      },
+      {
+        question: 'What is a good CAGR?',
+        answer: 'Judge it against the risk taken and the asset class — there is no universal benchmark. As historical context, US broad equities (S&P 500, dividends reinvested) compounded at 10.02% a year nominal from 1928 to year-end 2025, when $100 grew to $1,157,598.95, according to the NYU Stern / Damodaran historical returns data. That 98-year record is not a promise about any future period or single stock.'
+      },
+      {
+        question: 'Why is CAGR lower than the average annual return?',
+        answer: 'Because compounding punishes swings. A +50% year followed by a −50% year averages 0%, yet $1,000 becomes $750 — a 25% loss. CAGR reflects that: (750 ÷ 1000)^(1/2) − 1 = −13.40% per year. The more volatile the yearly returns, the bigger the gap between the simple average and the CAGR.'
+      },
+      {
+        question: 'What is the difference between CAGR and ROI?',
+        answer: 'ROI is the total percentage gain over the whole period and ignores time; CAGR converts it into an equivalent yearly rate. Growing $10,000 to $16,105.10 is a 61.05% ROI either way — a 10.00% CAGR over 5 years, but only about 3.23% a year over 15 years. Use ROI for the total and CAGR to compare different holding periods.'
+      },
+      {
+        question: 'Can CAGR be negative?',
+        answer: 'Yes. If the ending value is below the beginning value, CAGR is negative: $10,000 falling to $8,000 over 4 years is −5.43% a year, and an ending value of zero is −100%, a total loss. A negative CAGR has no doubling time, because at that rate the value never doubles.'
+      },
+      {
+        question: 'How long does money take to double at a given CAGR?',
+        answer: 'Exactly ln(2) ÷ ln(1 + CAGR): at 10% a year that is 7.27 years. The Rule of 72 shortcut — 72 divided by the percentage rate — estimates 7.2 years at 10%, close enough for a mental check at moderate rates. The calculator shows the exact doubling time for any positive CAGR.'
+      }
+    ],
+    relatedToolSlug: 'cagr-calculator'
   }
 ]

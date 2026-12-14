@@ -533,7 +533,7 @@ async function handleCopy() {
             <div class="p-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl font-mono text-xs sm:text-sm text-[#0F172A] font-semibold">
               Annualised ROI = [(1 + Simple ROI ÷ 100)^(1 ÷ Years) − 1] × 100
             </div>
-            <p>For example, the 50% two-year property return in our guide annualises to 22.47% per year — the number to compare against any other two-year opportunity.</p>
+            <p>For example, the 50% two-year property return in our guide annualises to 22.47% per year — the number to compare against any other two-year opportunity. That annualised rate is the compound annual growth rate: work it out directly from a beginning and ending value with our <RouterLink to="/cagr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">CAGR Calculator</RouterLink>.</p>
           </div>
         </section>
 

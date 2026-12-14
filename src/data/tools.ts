@@ -65,7 +65,7 @@ export const tools: ToolItem[] = [
         answer: 'Yes. The weighted average cost formula applies universally to any asset accumulated in lots, including fractional shares of stock, index ETFs, and cryptocurrencies.'
       }
     ],
-    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator'],
+    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator', 'cagr-calculator'],
     relatedArticleSlugs: ['how-to-calculate-average-stock-cost', 'how-to-calculate-roi', 'how-to-calculate-capital-gains-tax-on-a-stock-sale']
   },
   {
@@ -113,8 +113,8 @@ export const tools: ToolItem[] = [
         answer: 'All cash distributions, dividends, or rental income received during the holding period must be added to your ending proceeds. This captures your true total return rather than just price appreciation.'
       }
     ],
-    relatedToolSlugs: ['stock-average-calculator', 'commission-calculator', 'break-even-calculator', 'capital-gains-tax-calculator'],
-    relatedArticleSlugs: ['how-to-calculate-roi', 'how-to-calculate-average-stock-cost']
+    relatedToolSlugs: ['stock-average-calculator', 'commission-calculator', 'break-even-calculator', 'capital-gains-tax-calculator', 'cagr-calculator'],
+    relatedArticleSlugs: ['how-to-calculate-roi', 'how-to-calculate-average-stock-cost', 'how-to-calculate-cagr']
   },
   {
     id: 'commission-calculator',
@@ -287,7 +287,7 @@ export const tools: ToolItem[] = [
         answer: 'Yes, a little. On the same $10,000 plus $500 a month at 7.5% over 20 years, contributing at the beginning of each month ends at $323,203.94 instead of $321,473.53 — $1,730.41 more — because each contribution gets one extra month of growth. The effect is small next to starting early or contributing more, but if your money arrives at the start of the month, choose the “beginning” setting in the calculator.'
       }
     ],
-    relatedToolSlugs: ['retirement-savings-calculator', 'how-long-will-my-money-last', 'stock-average-calculator'],
+    relatedToolSlugs: ['retirement-savings-calculator', 'how-long-will-my-money-last', 'stock-average-calculator', 'cagr-calculator'],
     relatedArticleSlugs: ['how-to-calculate-retirement-savings-goal', 'how-long-will-retirement-savings-last']
   },
   {
@@ -576,7 +576,55 @@ export const tools: ToolItem[] = [
         answer: 'Capital gains tax is generally settled when you file your return for the year of the sale, but a large gain can require estimated tax payments during the year to avoid an underpayment penalty. Estimated payments are normally due quarterly (around April 15, June 15, September 15 and January 15). This calculator estimates the amount; check IRS estimated-tax guidance or a tax professional for what applies to you.'
       }
     ],
-    relatedToolSlugs: ['stock-average-calculator', 'roi-calculator', 'commission-calculator'],
+    relatedToolSlugs: ['stock-average-calculator', 'roi-calculator', 'commission-calculator', 'cagr-calculator'],
     relatedArticleSlugs: ['how-to-calculate-capital-gains-tax-on-a-stock-sale', 'how-to-calculate-average-stock-cost']
+  },
+  {
+    id: 'cagr-calculator',
+    slug: 'cagr-calculator',
+    path: '/cagr-calculator/',
+    name: 'CAGR Calculator',
+    title: 'CAGR Calculator – Compound Annual Growth Rate',
+    shortDescription: 'Find the compound annual growth rate between two values.',
+    fullDescription: 'Calculate compound annual growth rate (CAGR) from beginning value, ending value and years — or project future value at a given CAGR. Free calculator.',
+    category: 'investing',
+    categoryName: 'Investing',
+    icon: 'LineChart',
+    formula: 'CAGR = (Ending Value ÷ Beginning Value)^(1 ÷ Years) − 1\nFuture Value = Beginning Value × (1 + CAGR)^Years\nDoubling Time = ln(2) ÷ ln(1 + CAGR)',
+    assumptions: [
+      'CAGR is the single equivalent yearly rate that connects the beginning and ending values; it smooths out every rise and fall in between, so two investments with the same CAGR can have had very different journeys.',
+      'The calculation assumes no money was added or withdrawn during the period. Regular contributions or withdrawals need a money-weighted measure such as IRR or XIRR instead.',
+      'Fractional years are supported (for example 2.5 years); the beginning value and the number of years must both be greater than zero.',
+      'A historical CAGR describes the past only. It is not a promise that the same rate will continue, and it excludes taxes, fees and inflation unless they are already reflected in the values you enter.',
+      'Calculations run locally in your browser without transmitting entered values to our servers.'
+    ],
+    faqs: [
+      {
+        question: 'What is CAGR (compound annual growth rate)?',
+        answer: 'CAGR is the single yearly growth rate that would take an investment from its beginning value to its ending value over a set number of years if it had grown smoothly, compounding once a year. An investment that grows from $10,000 to $16,105.10 in 5 years has a CAGR of exactly 10.00% — even if the real path up and down was anything but smooth.'
+      },
+      {
+        question: 'How do I calculate CAGR?',
+        answer: 'Divide the ending value by the beginning value, raise the result to the power of 1 divided by the number of years, then subtract 1: CAGR = (Ending ÷ Beginning)^(1 ÷ Years) − 1. For example, $5,000 growing to $9,000 over 7 years gives (9000 ÷ 5000)^(1/7) − 1 = 8.76% per year. Enter your values above and the calculator does the exponent for you.'
+      },
+      {
+        question: 'What is a good CAGR?',
+        answer: 'There is no universal benchmark — judge a CAGR against the risk taken and the asset class. As historical context only, US broad equities (S&P 500, dividends reinvested) compounded at 10.02% a year nominal from 1928 to year-end 2025, when $100 grew to $1,157,598.95, according to the NYU Stern / Damodaran historical returns data. That is a 98-year record including dividends, not a promise about any future period or any single stock.'
+      },
+      {
+        question: 'What is the difference between CAGR and ROI?',
+        answer: 'ROI measures the total percentage gain over the whole holding period and ignores time: $10,000 growing to $16,105.10 is a 61.05% ROI whether it took 5 years or 15. CAGR converts that total into an equivalent yearly rate — 10.00% a year over 5 years, but only about 3.23% a year if the same growth took 15 years. Use ROI for the total, CAGR to compare investments held for different lengths of time.'
+      },
+      {
+        question: 'Can CAGR be negative?',
+        answer: 'Yes. If the ending value is below the beginning value, CAGR is negative: $10,000 falling to $8,000 over 4 years is a CAGR of −5.43% a year. An ending value of zero is a CAGR of −100%, a total loss. A negative CAGR has no doubling time, because at that rate the value never doubles.'
+      },
+      {
+        question: 'Why is CAGR different from the average annual return?',
+        answer: 'A simple average of yearly returns ignores compounding and overstates growth when returns swing. A +50% year followed by a −50% year averages 0%, yet $1,000 becomes $1,500 and then $750 — a 25% loss. CAGR captures that: (750 ÷ 1000)^(1/2) − 1 = −13.40% a year. The wider the swings, the bigger the gap between the average return and the CAGR.'
+      }
+    ],
+    relatedToolSlugs: ['roi-calculator', 'compound-interest-calculator', 'capital-gains-tax-calculator', 'stock-average-calculator'],
+    relatedArticleSlugs: ['how-to-calculate-cagr', 'how-to-calculate-roi']
   }
 ]

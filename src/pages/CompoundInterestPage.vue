@@ -758,7 +758,7 @@ async function handleCopy() {
         <section class="bg-white rounded-3xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm">
           <h2 class="text-xl font-extrabold text-[#0F172A] mb-3">The Rule of 72</h2>
           <p class="text-sm text-[#64748B] leading-relaxed">
-            Divide 72 by your annual return to estimate the doubling time: at 7.5%, money doubles in about 72 ÷ 7.5 = 9.6 years. The calculator agrees: $1,000 at 7.5% compounded monthly is $2,112.06 after 10 years — just past double. The rule works best for rates between about 6% and 10%; outside that range it drifts, so treat it as a quick check, not a plan.
+            Divide 72 by your annual return to estimate the doubling time: at 7.5%, money doubles in about 72 ÷ 7.5 = 9.6 years. The calculator agrees: $1,000 at 7.5% compounded monthly is $2,112.06 after 10 years — just past double. The rule works best for rates between about 6% and 10%; outside that range it drifts, so treat it as a quick check, not a plan. To get the exact growth rate between a beginning and ending value — and the exact doubling time — use our <RouterLink to="/cagr-calculator/" class="text-[#0F766E] font-semibold underline hover:text-[#115E59]">CAGR Calculator</RouterLink>.
           </p>
         </section>
 
